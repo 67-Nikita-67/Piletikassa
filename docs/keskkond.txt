@@ -1,0 +1,18 @@
+﻿Arenduskeskkonna kontroll
+Nimi: Nikita Norman
+Kuupäev: 21.12.2026
+
+node --version
+v26.15.1
+
+npm --version
+11.21.3
+
+git --version
+git version 2.55.0.windows.5
+
+Git repository:
+C:/Users/nikno/piletikassa
+
+git init
+Initialized empty Git repository in C:/Users/nikno/piletikassa/.git/
