@@ -1,0 +1,24 @@
+Ülesanne 6 - vormi saatmise tulemus
+
+Meetod GET
+http://127.0.0.1:3000/index.html?from=2027-01-01&available=2&sort=date&availableOnly=1&email=test%40example.com
+
+Network-paneelis nägin järgmisi andmeid:
+
+from: 2027-01-01
+available: 2
+sort: date
+availableOnly: 1
+email: test@example.com
+
+Tähelepanekud:
+
+1. GET-meetodiga saadetakse vormi andmed URL-is.
+2. Päringu võtmed tulevad name-atribuudist, mitte id-atribuudist.
+3. Märkeruudu väärtus saadetakse ainult siis, kui märkeruut on märgitud.
+4. Kui e-posti väli on tühi, saadetakse email=.
+5. POST-meetodiga saadetakse vormi andmed päringu kehas ja need ei ole URL-is nähtavad.
+6. Otsingu jaoks sobib GET, sest otsing ei muuda serveris andmeid.
+
+HTML valideerimine:
+Proovisin kontrollida HTML-koodi W3C validaatoriga, aga veebileht andis vea 503 Service Unavailable. Seetõttu ei saanud ma kontrolli lõpuni teha.
