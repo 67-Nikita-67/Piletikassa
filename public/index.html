@@ -2,74 +2,177 @@
 <html lang="et">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Piletikassa</title>
+
+    <link rel="stylesheet" href="style-1.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>Piletikassa</h1>
+    <a class="skip" href="#main">Liigu põhisisu juurde</a>
 
-        <nav>
-            <a href="index.html">Avaleht</a> |
-            <a href="#sundmused">Sündmused</a> |
-            <a href="#otsing">Otsing</a>
+    <header>
+        <p class="logo">Piletikassa</p>
+
+        <nav aria-label="Peamenüü">
+            <ul>
+                <li><a href="index.html" aria-current="page">Avaleht</a></li>
+                <li><a href="#events">Sündmused</a></li>
+                <li><a href="#featured">Esiletõstetud</a></li>
+                <li><a href="#search">Otsing</a></li>
+            </ul>
         </nav>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
 
-        <section id="sundmused">
+        <h1>Piletikassa</h1>
 
-            <h2>Tulevased sündmused</h2>
+        <section id="events" aria-labelledby="events-title">
 
-            <table>
-                <thead>
-                    <tr>
-                        <th scope="col">Sündmus</th>
-                        <th scope="col">Kuupäev</th>
-                        <th scope="col">Algus</th>
-                        <th scope="col">Toimumiskoht</th>
-                        <th scope="col">Vabu kohti</th>
-                    </tr>
-                </thead>
+            <h2 id="events-title">Tulevased sündmused</h2>
 
-                <tbody>
-                    <tr>
-                        <td>Uusaastakontsert</td>
-                        <td>02.01.2027</td>
-                        <td>18:00</td>
-                        <td>Narva</td>
-                        <td>25</td>
-                    </tr>
+            <div class="table-wrapper">
 
-                    <tr>
-                        <td>Teatrietendus</td>
-                        <td>05.01.2027</td>
-                        <td>19:00</td>
-                        <td>Tartu</td>
-                        <td>12</td>
-                    </tr>
+                <table>
 
-                    <tr>
-                        <td>Muusikafestival</td>
-                        <td>10.01.2027</td>
-                        <td>17:00</td>
-                        <td>Tallinn</td>
-                        <td>0</td>
-                    </tr>
+                    <caption>Tulevaste sündmuste võrdlus</caption>
 
-                </tbody>
-            </table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Sündmus</th>
+                            <th scope="col">Kuupäev</th>
+                            <th scope="col">Algus</th>
+                            <th scope="col">Toimumiskoht</th>
+                            <th scope="col">Vabu kohti</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr id="event1">
+                            <th scope="row">Uusaastakontsert</th>
+                            <td>02.01.2027</td>
+                            <td>18:00</td>
+                            <td>Narva</td>
+                            <td>25</td>
+                        </tr>
+
+                        <tr id="event2">
+                            <th scope="row">Teatrietendus</th>
+                            <td>05.01.2027</td>
+                            <td>19:00</td>
+                            <td>Tartu</td>
+                            <td>12</td>
+                        </tr>
+
+                        <tr id="event3">
+                            <th scope="row">Muusikafestival</th>
+                            <td>10.01.2027</td>
+                            <td>17:00</td>
+                            <td>Tallinn</td>
+                            <td>0</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
 
         </section>
 
-        <section id="otsing">
+        <section id="featured" aria-labelledby="featured-title">
 
-            <h2>Sündmuste otsing</h2>
+            <h2 id="featured-title">Esiletõstetud sündmused</h2>
+
+            <ul class="cards">
+
+                <li>
+                    <article>
+
+                        <h3>
+                            <a href="#event1">Uusaastakontsert</a>
+                        </h3>
+
+                        <img src="images/pattern.svg"
+                             width="640"
+                             height="360"
+                             loading="lazy"
+                             decoding="async"
+                             alt="">
+
+                        <p>Uue aasta muusikaline kontsert.</p>
+
+                        <p class="meta">
+                            <time datetime="2027-01-02T18:00">
+                                02.01.2027 18:00
+                            </time>
+                            · Narva
+                        </p>
+
+                    </article>
+                </li>
+
+                <li>
+                    <article>
+
+                        <h3>
+                            <a href="#event2">Teatrietendus</a>
+                        </h3>
+
+                        <img src="images/pattern.svg"
+                             width="640"
+                             height="360"
+                             loading="lazy"
+                             decoding="async"
+                             alt="">
+
+                        <p>Õhtune teatrietendus Tartus.</p>
+
+                        <p class="meta">
+                            <time datetime="2027-01-05T19:00">
+                                05.01.2027 19:00
+                            </time>
+                            · Tartu
+                        </p>
+
+                    </article>
+                </li>
+
+                <li>
+                    <article>
+
+                        <h3>
+                            <a href="#event3">Muusikafestival</a>
+                        </h3>
+
+                        <img src="images/pattern.svg"
+                             width="640"
+                             height="360"
+                             loading="lazy"
+                             decoding="async"
+                             alt="">
+
+                        <p>Muusikafestival Tallinnas.</p>
+
+                        <p class="meta">
+                            <time datetime="2027-01-10T17:00">
+                                10.01.2027 17:00
+                            </time>
+                            · Tallinn
+                        </p>
+
+                    </article>
+                </li>
+
+            </ul>
+
+        </section>
+
+        <section id="search" aria-labelledby="search-title">
+
+            <h2 id="search-title">Sündmuste otsing</h2>
 
             <form action="index.html" method="get">
 
@@ -78,55 +181,31 @@
                     <legend>Otsingu parameetrid</legend>
 
                     <p>
-                        <label for="from">
-                            Kuupäev alates:
-                        </label>
-
-                        <input
-                            type="date"
-                            id="from"
-                            name="from">
+                        <label for="from">Kuupäev alates:</label>
+                        <input type="date" id="from" name="from">
                     </p>
 
                     <p>
-                        <label for="available">
-                            Vabu kohti vähemalt:
-                        </label>
-
-                        <input
-                            type="number"
-                            id="available"
-                            name="available"
-                            min="0"
-                            value="1">
+                        <label for="available">Vabu kohti vähemalt:</label>
+                        <input type="number" id="available"
+                               name="available" min="0" value="1">
                     </p>
 
                     <p>
-                        <label for="sort">
-                            Sorteerimine:
-                        </label>
+                        <label for="sort">Sorteerimine:</label>
 
                         <select id="sort" name="sort">
-                            <option value="date">
-                                Kuupäeva järgi
-                            </option>
-
-                            <option value="name">
-                                Nime järgi
-                            </option>
-
-                            <option value="available">
-                                Vabade kohtade järgi
-                            </option>
+                            <option value="date">Kuupäeva järgi</option>
+                            <option value="name">Nime järgi</option>
+                            <option value="available">Vabade kohtade järgi</option>
                         </select>
                     </p>
 
                     <p>
-                        <input
-                            type="checkbox"
-                            id="availableOnly"
-                            name="availableOnly"
-                            value="1">
+                        <input type="checkbox"
+                               id="availableOnly"
+                               name="availableOnly"
+                               value="1">
 
                         <label for="availableOnly">
                             Ainult vabade kohtadega
@@ -134,23 +213,12 @@
                     </p>
 
                     <p>
-                        <label for="email">
-                            E-post:
-                        </label>
-
-                        <input
-                            type="email"
-                            id="email"
-                            name="email">
+                        <label for="email">E-post:</label>
+                        <input type="email" id="email" name="email">
                     </p>
 
-                    <button type="submit">
-                        Otsi
-                    </button>
-
-                    <button type="reset">
-                        Tühjenda
-                    </button>
+                    <button type="submit">Otsi</button>
+                    <button type="reset">Tühjenda</button>
 
                 </fieldset>
 
