@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pileti ostmine</title>
+
+    <link rel="stylesheet" href="style-1.css">
+    <link rel="stylesheet" href="style-2.css">
+
+    <script src="validation.js" defer></script>
+    <script src="validation-api.js" defer></script>
+</head>
+
+<body class="purchase-page">
+
+    <a class="skip" href="#main">Liigu põhisisu juurde</a>
+
+    <header>
+        <p class="logo">Piletikassa</p>
+
+        <nav aria-label="Peamenüü">
+            <ul>
+                <li><a href="index.html">Avaleht</a></li>
+                <li><a href="purchase.html" aria-current="page">Pileti ostmine</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+
+        <h1>Pileti ostmine</h1>
+
+        <form id="purchase" action="purchase.html" method="post" novalidate>
+
+            <fieldset>
+
+                <legend>Ostja andmed</legend>
+
+                <div class="field">
+
+                    <label for="name">Nimi</label>
+
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           required
+                           minlength="2"
+                           aria-describedby="name-error">
+
+                    <div class="error" id="name-error" role="alert"></div>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="email">E-post</label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           required
+                           aria-describedby="email-error">
+
+                    <div class="error" id="email-error" role="alert"></div>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="email2">Korda e-posti</label>
+
+                    <input type="email"
+                           id="email2"
+                           name="email2"
+                           required
+                           aria-describedby="email2-error">
+
+                    <div class="error" id="email2-error" role="alert"></div>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="phone">Telefon</label>
+
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           pattern="\+?[0-9 ]{7,15}"
+                           aria-describedby="phone-help phone-error">
+
+                    <small class="help" id="phone-help">
+                        Näiteks +372 5551234
+                    </small>
+
+                    <div class="error" id="phone-error" role="alert"></div>
+
+                </div>
+
+            </fieldset>
+
+            <fieldset>
+
+                <legend>Pileti andmed</legend>
+
+                <div class="field">
+
+                    <label for="event">Sündmus</label>
+
+                    <select id="event"
+                            name="event"
+                            required
+                            aria-describedby="event-error">
+
+                        <option value="">Vali sündmus</option>
+                        <option value="1">Uusaastakontsert</option>
+                        <option value="2">Teatrietendus</option>
+                        <option value="3" disabled>Muusikafestival – välja müüdud</option>
+
+                    </select>
+
+                    <div class="error" id="event-error" role="alert"></div>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="quantity">Piletite arv</label>
+
+                    <input type="number"
+                           id="quantity"
+                           name="quantity"
+                           required
+                           min="1"
+                           max="6"
+                           step="1"
+                           value="1"
+                           aria-describedby="quantity-error">
+
+                    <div class="error" id="quantity-error" role="alert"></div>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="note">Lisainfo</label>
+
+                    <textarea id="note"
+                              name="note"
+                              maxlength="300"
+                              rows="4"
+                              aria-describedby="note-error"></textarea>
+
+                    <div class="error" id="note-error" role="alert"></div>
+
+                </div>
+
+                <div class="field">
+
+                    <input type="checkbox"
+                           id="terms"
+                           name="terms"
+                           value="1"
+                           required
+                           aria-describedby="terms-error">
+
+                    <label for="terms">Nõustun ostutingimustega</label>
+
+                    <div class="error" id="terms-error" role="alert"></div>
+
+                </div>
+
+            </fieldset>
+
+            <button type="submit">Osta</button>
+            <button type="reset">Tühjenda</button>
+
+        </form>
+
+    </main>
+
+    <footer>
+        <p>Piletikassa 2027</p>
+    </footer>
+
+</body>
+</html>
