@@ -2,6 +2,7 @@
 
 @import url("style-1.css") layer(components);
 @import url("style-2.css") layer(components);
+@import url("layout.css") layer(ours);
 
 @layer base {
 

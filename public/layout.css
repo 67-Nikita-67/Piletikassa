@@ -1,0 +1,117 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+main {
+    inline-size: min(100% - 2rem, 60rem);
+    margin-inline: auto;
+    padding: 0;
+    padding-block: 1.5rem;
+}
+
+.purchase-page main {
+    inline-size: min(100% - 2rem, 34rem);
+    margin-inline: auto;
+    padding: 0;
+    padding-block: 1.5rem;
+}
+
+h1 {
+    font-size: clamp(1.75rem, 1rem + 2.5vw, 3rem);
+}
+
+h2 {
+    font-size: clamp(1.35rem, 1rem + 1.2vw, 2rem);
+}
+
+h3 {
+    font-size: 1.125rem;
+}
+
+section {
+    margin-block-end: 2rem;
+}
+
+article p {
+    max-inline-size: 65ch;
+}
+
+table {
+    inline-size: 100%;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.cards {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+
+    gap: 1.5rem;
+
+    container-type: inline-size;
+}
+
+.cards > li {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+
+    min-inline-size: 0;
+}
+
+.cards article {
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+
+    padding: 1rem;
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.cards h3,
+.cards p {
+    margin: 0;
+}
+
+.cards img {
+    display: block;
+
+    inline-size: 100%;
+    max-inline-size: 100%;
+    block-size: auto;
+}
+
+@container (min-width: 48rem) {
+
+    .cards article {
+        padding: 1.25rem;
+    }
+
+    .cards h3 {
+        font-size: 1.3rem;
+    }
+
+}
+
+fieldset {
+    min-inline-size: 0;
+}
+
+input:not([type="checkbox"]),
+select,
+textarea {
+    max-inline-size: 100%;
+    min-inline-size: 0;
+}
+
+.purchase-page button {
+    padding: 0.5em 1.2em;
+}
