@@ -2,27 +2,42 @@
 <html lang="et">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Piletikassa</title>
 
     <link rel="stylesheet" href="layers.css">
+    <link rel="stylesheet" href="c03.css">
 </head>
 
 <body>
 
-    <a class="skip" href="#main">Liigu põhisisu juurde</a>
+    <a class="skip" href="#main">
+        Liigu põhisisu juurde
+    </a>
 
     <header>
         <p class="logo">Piletikassa</p>
 
         <nav aria-label="Peamenüü">
             <ul>
-                <li><a href="index.html" aria-current="page">Avaleht</a></li>
-                <li><a href="#events">Sündmused</a></li>
-                <li><a href="#featured">Esiletõstetud</a></li>
-                <li><a href="#search">Otsing</a></li>
-                <li><a href="purchase.html">Pileti ostmine</a></li>
+                <li>
+                    <a href="index.html"
+                       aria-current="page">Avaleht</a>
+                </li>
+                <li>
+                    <a href="#event-table">Sündmused</a>
+                </li>
+                <li>
+                    <a href="#featured">Esiletõstetud</a>
+                </li>
+                <li>
+                    <a href="#search-area">Otsing</a>
+                </li>
+                <li>
+                    <a href="purchase.html">Pileti ostmine</a>
+                </li>
             </ul>
         </nav>
     </header>
@@ -31,7 +46,8 @@
 
         <h1>Piletikassa</h1>
 
-        <section id="events" aria-labelledby="events-title">
+        <section id="event-table"
+                 aria-labelledby="events-title">
 
             <h2 id="events-title">Tulevased sündmused</h2>
 
@@ -83,9 +99,12 @@
 
         </section>
 
-        <section id="featured" aria-labelledby="featured-title">
+        <section id="featured"
+                 aria-labelledby="featured-title">
 
-            <h2 id="featured-title">Esiletõstetud sündmused</h2>
+            <h2 id="featured-title">
+                Esiletõstetud sündmused
+            </h2>
 
             <ul class="cards">
 
@@ -93,7 +112,9 @@
                     <article>
 
                         <h3>
-                            <a href="#event1">Uusaastakontsert</a>
+                            <a href="#event1">
+                                Uusaastakontsert
+                            </a>
                         </h3>
 
                         <img src="images/pattern.svg"
@@ -171,59 +192,65 @@
 
         </section>
 
-        <section id="search" aria-labelledby="search-title">
+        <section id="search-area"
+                 aria-labelledby="search-title">
 
             <h2 id="search-title">Sündmuste otsing</h2>
 
-            <form action="index.html" method="get">
+            <form id="search">
 
-                <fieldset>
+                <label for="search-text">
+                    Otsi nime või toimumiskoha järgi
 
-                    <legend>Otsingu parameetrid</legend>
+                    <input type="search"
+                           id="search-text"
+                           name="search"
+                           maxlength="80"
+                           placeholder="nt Narva">
+                </label>
 
-                    <p>
-                        <label for="from">Kuupäev alates:</label>
-                        <input type="date" id="from" name="from">
-                    </p>
+                <label for="sort">
+                    Järjesta
 
-                    <p>
-                        <label for="available">Vabu kohti vähemalt:</label>
-                        <input type="number" id="available"
-                               name="available" min="0" value="1">
-                    </p>
+                    <select id="sort" name="sort">
+                        <option value="start">
+                            Alguse järgi
+                        </option>
 
-                    <p>
-                        <label for="sort">Sorteerimine:</label>
+                        <option value="name">
+                            Nime järgi
+                        </option>
 
-                        <select id="sort" name="sort">
-                            <option value="date">Kuupäeva järgi</option>
-                            <option value="name">Nime järgi</option>
-                            <option value="available">Vabade kohtade järgi</option>
-                        </select>
-                    </p>
+                        <option value="free">
+                            Vabade kohtade järgi
+                        </option>
+                    </select>
+                </label>
 
-                    <p>
-                        <input type="checkbox"
-                               id="availableOnly"
-                               name="availableOnly"
-                               value="1">
+                <label for="dir">
+                    Suund
 
-                        <label for="availableOnly">
-                            Ainult vabade kohtadega
-                        </label>
-                    </p>
+                    <select id="dir" name="dir">
+                        <option value="asc">Kasvavalt</option>
+                        <option value="desc">Kahanevalt</option>
+                    </select>
+                </label>
 
-                    <p>
-                        <label for="email">E-post:</label>
-                        <input type="email" id="email" name="email">
-                    </p>
+                <button type="submit">Otsi</button>
 
-                    <button type="submit">Otsi</button>
-                    <button type="reset">Tühjenda</button>
-
-                </fieldset>
+                <button type="button" id="clear">
+                    Tühjenda
+                </button>
 
             </form>
+
+            <p id="count" role="status">
+                Laadin sündmusi…
+            </p>
+
+            <ul id="events"></ul>
+
+            <p id="selection" role="status"></p>
 
         </section>
 
@@ -232,6 +259,8 @@
     <footer>
         <p>Piletikassa 2027</p>
     </footer>
+
+    <script type="module" src="./view.js"></script>
 
 </body>
 </html>
