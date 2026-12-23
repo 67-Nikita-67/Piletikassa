@@ -1,0 +1,30 @@
+{
+  "name": "piletikassa",
+  "version": "1.0.0",
+  "description": "Piletikassa on veebirakendus, kus saab vaadata sündmusi, otsida vabu kohti ja osta pileteid.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/67-Nikita-67/Piletikassa.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/67-Nikita-67/Piletikassa/issues"
+  },
+  "homepage": "https://github.com/67-Nikita-67/Piletikassa#readme",
+  "dependencies": {
+    "bootstrap": "^5.3.3"
+  },
+  "devDependencies": {
+    "sass": "^1.77.8"
+  }
+}
