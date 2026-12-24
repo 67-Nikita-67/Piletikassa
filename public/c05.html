@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Piletikassa C05</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #f3f5f7;
+            color: #17252d;
+        }
+
+        section {
+            background: white;
+            border: 1px solid #ccd5dc;
+            border-radius: 8px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        button {
+            padding: 10px 14px;
+            margin: 4px;
+            border: 1px solid #aebcc4;
+            border-radius: 5px;
+            background: #eaf3f7;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #cce5ef;
+        }
+
+        pre {
+            background: #182126;
+            color: #e5f5ff;
+            padding: 20px;
+            border-radius: 8px;
+            overflow: auto;
+            white-space: pre-wrap;
+        }
+
+        #state {
+            padding: 12px;
+            border-radius: 5px;
+            background: #e2edf2;
+            font-weight: bold;
+        }
+
+        #state[data-state="err"] {
+            background: #ffe2e2;
+            color: #9d2323;
+        }
+
+        #state[data-state="data"] {
+            background: #d7eddd;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Piletikassa – C05</h1>
+
+    <section>
+        <h2>3. Fetch ja olekud</h2>
+
+        <button data-load="?slow=900">Loading</button>
+        <button data-load="">Data</button>
+        <button data-load="?empty">Empty</button>
+        <button data-load="?err">Server error</button>
+        <button data-load="?broken">Format error</button>
+
+        <button id="retryLoad">Proovi uuesti</button>
+
+        <button id="dedup">Kaks korraga ja järjest</button>
+
+        <p id="state" aria-live="polite">
+            Vali katse.
+        </p>
+
+        <ul id="rows"></ul>
+    </section>
+
+    <section>
+        <h2>4. Katkestamine ja kordamine</h2>
+
+        <button id="retryTest">Retry 6 päringut</button>
+        <button id="abortTest">Abort ja Timeout</button>
+        <button id="jitterTest">Jitter</button>
+    </section>
+
+    <section>
+        <h2>5. API-kiht</h2>
+
+        <button id="apiTest">API andmed</button>
+        <button id="apiErrors">API vead</button>
+    </section>
+
+    <section>
+        <h2>6. Teenustöötaja</h2>
+
+        <button id="registerSW">Registreeri Service Worker</button>
+        <button id="offlineEvents">Sündmused</button>
+        <button id="buyDemo">Loo näidispilet</button>
+        <button id="offlineTicket">Näita piletit</button>
+        <button id="offlineOrders">Ostude nimekiri</button>
+    </section>
+
+    <h2>Katse tulemus</h2>
+
+    <pre id="result">Vali katse.</pre>
+
+    <script type="module" src="/c05-demo.js"></script>
+</body>
+</html>
