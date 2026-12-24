@@ -1,0 +1,530 @@
+
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Piletikassa – HTTP katsed</title>
+
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #f3f5f7;
+            color: #17252d;
+        }
+
+        section {
+            background: white;
+            border: 1px solid #ccd5dc;
+            border-radius: 8px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        button {
+            padding: 10px 14px;
+            margin: 4px;
+            border: 1px solid #aebcc4;
+            border-radius: 5px;
+            background: #eaf3f7;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #cce5ef;
+        }
+
+        pre {
+            background: #182126;
+            color: #e5f5ff;
+            padding: 20px;
+            border-radius: 8px;
+            overflow: auto;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Piletikassa – HTTP katsed</h1>
+
+    <section>
+        <h2>1. Päringu ja vastuse anatoomia</h2>
+
+        <button onclick="request('/api/mirror?test=1')">
+            GET mirror
+        </button>
+
+        <button onclick="postJSON('/api/mirror?test=1')">
+            POST JSON mirror
+        </button>
+
+        <button onclick="request('/api/events')">
+            GET events
+        </button>
+
+        <button onclick="request('/api/events', {method:'HEAD'})">
+            HEAD events
+        </button>
+    </section>
+
+    <section>
+        <h2>2. Meetodid ja olekukoodid</h2>
+
+        <button onclick="testPost()">
+            POST kaks korda
+        </button>
+
+        <button onclick="testPut()">
+            PUT kaks korda
+        </button>
+
+        <button onclick="request('/api/orders')">
+            GET orders
+        </button>
+
+        <button onclick="request('/api/status/301')">301</button>
+        <button onclick="request('/api/status/401')">401</button>
+        <button onclick="request('/api/status/405')">405</button>
+        <button onclick="request('/api/status/429')">429</button>
+    </section>
+
+    <section>
+        <h2>3. Andmete edastamise viisid</h2>
+
+        <button onclick="testFormats()">
+            Testi kõiki vorminguid
+        </button>
+    </section>
+
+    <section>
+        <h2>4. Küpsised ja CORS</h2>
+
+        <button onclick="request('/api/cookie?set=1')">
+            Sea küpsised
+        </button>
+
+        <button onclick="testCookies()">
+            Võrdle küpsiseid
+        </button>
+
+        <button onclick="request(
+            'http://localhost:3005/api/cors'
+        )">
+            CORS keelatud
+        </button>
+
+        <button onclick="request(
+            'http://localhost:3005/api/cors?allowed=1&test=' + Date.now(),
+            {
+                method:'PUT',
+                headers:{'Content-Type':'application/json'},
+                body:'{}'
+            }
+        )">
+            CORS PUT lubatud
+        </button>
+
+        <button onclick="testCredentials()">
+            Testi credentials
+        </button>
+    </section>
+
+    <section>
+        <h2>5. Vahemälu</h2>
+
+        <button onclick="request('/api/cache?kind=short')">
+            Short
+        </button>
+
+        <button onclick="request('/api/cache?kind=long')">
+            Long
+        </button>
+
+        <button onclick="request('/api/cache?kind=nostore')">
+            No-store
+        </button>
+
+        <button onclick="request('/api/cache?kind=revalidate')">
+            No-cache
+        </button>
+
+        <button onclick="testCache()">
+            ETag 200 ja 304
+        </button>
+
+        <button onclick="testOrganizers()">
+            Kaks korraldajat
+        </button>
+    </section>
+
+    <section>
+        <h2>6. Sisu läbirääkimine</h2>
+
+        <button onclick="request('/api/report', {
+            headers:{Accept:'application/json'}
+        })">JSON</button>
+
+        <button onclick="request('/api/report', {
+            headers:{Accept:'text/csv'}
+        })">CSV</button>
+
+        <button onclick="request('/api/report', {
+            headers:{Accept:'text/html'}
+        })">HTML</button>
+
+        <button onclick="testRanges()">
+            Testi Range päringuid
+        </button>
+    </section>
+
+    <h2>Vastus</h2>
+    <pre id="result">Vali katse.</pre>
+
+    <script>
+        const output = document.querySelector("#result");
+
+        const order = {
+            event: 3,
+            qty: 2,
+            buyer: "Mari"
+        };
+
+        function show(data) {
+            output.textContent = JSON.stringify(data, null, 2);
+            console.log(data);
+        }
+
+        async function request(url, options = {}) {
+            try {
+                const response = await fetch(url, options);
+                const body = await response.text();
+
+                const headers = Object.fromEntries(
+                    response.headers.entries()
+                );
+
+                show({
+                    status: response.status,
+                    headers,
+                    bodyBytes: new TextEncoder().encode(body).length,
+                    body
+                });
+            } catch (error) {
+                output.textContent = error.message;
+                console.error(error);
+            }
+        }
+
+        async function postJSON(url) {
+            return request(url, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(order)
+            });
+        }
+
+        async function testPost() {
+            const before = await fetch("/api/orders")
+                .then(r => r.json());
+
+            const options = {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(order)
+            };
+
+            const first = await fetch("/api/orders", options);
+            const second = await fetch("/api/orders", options);
+
+            const after = await fetch("/api/orders")
+                .then(r => r.json());
+
+            const result = {
+                before: before.length,
+                firstStatus: first.status,
+                secondStatus: second.status,
+                after: after.length,
+                created: after.length - before.length
+            };
+
+            show(result);
+            console.table(result);
+        }
+
+        function put(url, price, tag) {
+            const headers = {
+                "Content-Type": "application/json"
+            };
+
+            if (tag) {
+                headers["If-Match"] = tag;
+            }
+
+            return fetch(url, {
+                method: "PUT",
+                headers,
+                body: JSON.stringify({ price })
+            });
+        }
+
+        async function testPut() {
+            const url = "/api/events/4";
+
+            const original = await fetch(url, {
+                cache: "no-store"
+            });
+
+            const tag = original.headers.get("ETag");
+            const event = await original.json();
+
+            const first = await put(url, 9, tag);
+            const second = await put(url, 9, tag);
+
+            const final = await fetch(url, {
+                cache: "no-store"
+            }).then(r => r.json());
+
+            const result = {
+                oldPrice: event.price,
+                firstStatus: first.status,
+                secondStatus: second.status,
+                finalPrice: final.price
+            };
+
+            show(result);
+            console.table(result);
+        }
+
+        async function testFormats() {
+            const form = new FormData();
+
+            for (const [key, value] of Object.entries(order)) {
+                form.append(key, value);
+            }
+
+            const tests = [
+                [
+                    "Query",
+                    "?event=3&qty=2&buyer=Mari",
+                    {}
+                ],
+                [
+                    "URL encoded",
+                    "",
+                    { body: new URLSearchParams(order) }
+                ],
+                [
+                    "JSON",
+                    "",
+                    {
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(order)
+                    }
+                ],
+                [
+                    "Multipart",
+                    "",
+                    { body: form }
+                ],
+                [
+                    "Text/plain",
+                    "",
+                    {
+                        headers: {
+                            "Content-Type": "text/plain"
+                        },
+                        body: "x"
+                    }
+                ]
+            ];
+
+            const results = [];
+
+            for (const [name, query, options] of tests) {
+                const req = new Request(
+                    location.origin + "/api/orders" + query,
+                    {
+                        method: "POST",
+                        ...options
+                    }
+                );
+
+                const mirrorOptions = {
+                    method: "POST",
+                    headers: req.headers
+                };
+
+                if (req.body) {
+                    mirrorOptions.body =
+                        await req.clone().arrayBuffer();
+                }
+
+                const mirror = await fetch(
+                    "/api/mirror" + query,
+                    mirrorOptions
+                ).then(r => r.json());
+
+                const response = await fetch(req);
+
+                results.push({
+                    method: name,
+                    contentType: mirror.body_type,
+                    bytes: mirror.body_bytes,
+                    status: response.status,
+                    location: response.headers.get("Location")
+                });
+
+                console.log(name, mirror.body);
+            }
+
+            show(results);
+            console.table(results);
+        }
+
+        async function testCookies() {
+            await fetch("/api/cookie?set=1");
+
+            const server = await fetch("/api/cookie")
+                .then(r => r.json());
+
+            const result = {
+                documentCookie: document.cookie,
+                serverCookie: server.cookie_header
+            };
+
+            show(result);
+            console.table(result);
+        }
+
+        async function testCredentials() {
+            await fetch("/api/cookie?set=1");
+
+            const url =
+                "http://localhost:3005/api/cookie?allowed=1";
+
+            const without = await fetch(url)
+                .then(r => r.json());
+
+            const withCredentials = await fetch(url, {
+                credentials: "include"
+            }).then(r => r.json());
+
+            const result = {
+                withoutCredentials: without.cookie_header,
+                withCredentials: withCredentials.cookie_header
+            };
+
+            show(result);
+            console.table(result);
+        }
+
+        async function testCache() {
+            const first = await fetch("/api/events", {
+                cache: "reload"
+            });
+
+            const tag = first.headers.get("ETag");
+            const body = await first.text();
+
+            const second = await fetch("/api/events", {
+                cache: "no-store",
+                headers: {
+                    "If-None-Match": tag
+                }
+            });
+
+            const secondBody = await second.text();
+
+            const result = {
+                firstStatus: first.status,
+                firstBodyBytes:
+                    new TextEncoder().encode(body).length,
+                ETag: tag,
+                secondStatus: second.status,
+                secondBodyBytes:
+                    new TextEncoder().encode(secondBody).length
+            };
+
+            show(result);
+            console.table(result);
+        }
+
+        async function testOrganizers() {
+            const url = "/api/events/1";
+
+            const A = await fetch(url, {
+                cache: "no-store"
+            });
+
+            const B = await fetch(url, {
+                cache: "no-store"
+            });
+
+            const tagA = A.headers.get("ETag");
+            const tagB = B.headers.get("ETag");
+
+            const resultA = await put(url, 26, tagA);
+            const resultB = await put(url, 30, tagB);
+            const noTag = await put(url, 40);
+
+            const final = await fetch(url, {
+                cache: "no-store"
+            }).then(r => r.json());
+
+            const result = {
+                tagA,
+                tagB,
+                statusA: resultA.status,
+                newTag: resultA.headers.get("ETag"),
+                statusB: resultB.status,
+                withoutIfMatch: noTag.status,
+                finalPrice: final.price
+            };
+
+            show(result);
+            console.table(result);
+        }
+
+        async function testRanges() {
+            const ranges = [
+                "bytes=0-49",
+                "bytes=100-",
+                "bytes=-60",
+                "bytes=99999-"
+            ];
+
+            const results = [];
+
+            for (const range of ranges) {
+                const response = await fetch("/api/log", {
+                    headers: { Range: range }
+                });
+
+                results.push({
+                    range,
+                    status: response.status,
+                    contentRange:
+                        response.headers.get("Content-Range"),
+                    contentLength:
+                        response.headers.get("Content-Length")
+                });
+            }
+
+            show(results);
+            console.table(results);
+        }
+    </script>
+</body>
+</html>
