@@ -22,7 +22,8 @@
   },
   "homepage": "https://github.com/67-Nikita-67/Piletikassa#readme",
   "dependencies": {
-    "bootstrap": "^5.3.3"
+    "bootstrap": "^5.3.3",
+    "express": "^5.1.0"
   },
   "devDependencies": {
     "sass": "^1.77.8"
