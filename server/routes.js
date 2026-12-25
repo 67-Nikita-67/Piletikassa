@@ -6,7 +6,25 @@ import {
     RuntimeError
 } from '../materials/runtime-error.js';
 
+import {
+    NotFound,
+    InvalidInput,
+    Conflict
+} from './errors.js';
+
 function fault(status, message, detail = null) {
+    if (status === 404) {
+        return new NotFound(message, detail);
+    }
+
+    if (status === 422) {
+        return new InvalidInput(message, detail);
+    }
+
+    if (status === 409) {
+        return new Conflict(message, detail);
+    }
+
     return new RuntimeError(
         message,
         status,

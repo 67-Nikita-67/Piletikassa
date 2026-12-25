@@ -9,15 +9,19 @@ import {
     ordersRouter
 } from './routes.js';
 
+import {
+    NotFound,
+    makeErrorResponse
+} from './errors.js';
+
 import { logger } from '../materials/logger.js';
 
 import {
-    notFound
-} from '../materials/express-helpers.js';
+    RuntimeError
+} from '../materials/runtime-error.js';
 
 import {
-    errorHandler,
-    simpleResponse
+    errorHandler
 } from '../materials/error-middleware.js';
 
 const PUBLIC = fileURLToPath(
@@ -26,7 +30,10 @@ const PUBLIC = fileURLToPath(
 
 export function createApp(
     store,
-    { log = console.log } = {}
+    {
+        log = console.log,
+        isDev = false
+    } = {}
 ) {
     const app = express();
 
@@ -56,10 +63,45 @@ export function createApp(
         });
     });
 
-    app.use(notFound);
+    app.use((req, res, next) => {
+        next(
+            new NotFound(
+                'Tundmatu tee',
+                {
+                    route: req.originalUrl
+                }
+            )
+        );
+    });
+
+    // Expressi JSON-parseri oodatavad vead
+    app.use((err, req, res, next) => {
+        if (err.type === 'entity.too.large') {
+            return next(
+                new RuntimeError(
+                    'Keha liiga suur',
+                    413
+                )
+            );
+        }
+
+        if (err.type === 'entity.parse.failed') {
+            return next(
+                new RuntimeError(
+                    'Vigane JSON',
+                    400
+                )
+            );
+        }
+
+        next(err);
+    });
 
     app.use(
-        errorHandler(simpleResponse, log)
+        errorHandler(
+            makeErrorResponse({ isDev }),
+            log
+        )
     );
 
     return app;

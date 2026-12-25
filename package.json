@@ -27,5 +27,12 @@
   },
   "devDependencies": {
     "sass": "^1.77.8"
-  }
+  },
+  "scripts": {
+  "start": "node --env-file=.env server.js",
+  "dev": "node --watch --env-file=.env server.js",
+  "test": "node materials/check-env.js && node materials/check-plain.js && node materials/check-app.js",
+  "audit": "npm audit"
 }
+}
+
