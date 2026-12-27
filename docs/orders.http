@@ -1,0 +1,34 @@
+@baseUrl = http://localhost:3007/api/v1
+
+### 201 Created
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+    "event": 3,
+    "qty": 2,
+    "buyer": "Mari Maasikas",
+    "email": "mari@example.ee"
+}
+
+### 422 Invalid Input
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+    "event": -1,
+    "qty": 0,
+    "buyer": "M",
+    "email": "x"
+}
+
+### 409 Conflict
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+    "event": 2,
+    "qty": 1,
+    "buyer": "Mari Maasikas",
+    "email": "mari@example.ee"
+}
