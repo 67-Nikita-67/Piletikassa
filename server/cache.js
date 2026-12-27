@@ -187,3 +187,187 @@ export function cacheHeader(kind) {
 export function httpDate(time) {
     return new Date(time).toUTCString();
 }
+
+export const STRATEGIES = {
+    buffer: {
+        loses: 'mitte midagi',
+        fits: 'tootmises mitte kunagi piiramatult'
+    },
+
+    drop_new: {
+        loses: 'uued teated',
+        fits: 'vanemad teated on tähtsamad'
+    },
+
+    drop_old: {
+        loses: 'vanad teated',
+        fits: 'uuemad teated on tähtsamad'
+    },
+
+    last_only: {
+        loses: 'vahepealsed seisud',
+        fits: 'vabade kohtade arv'
+    }
+};
+
+export function createStream({
+    strategy,
+    cap = 3,
+    send
+}) {
+    const queue = [];
+
+    let lost = 0;
+
+    return {
+        add(value) {
+            if (strategy === 'last_only') {
+                lost += queue.length;
+                queue.length = 0;
+
+            } else if (
+                strategy === 'drop_new' &&
+                queue.length >= cap
+            ) {
+                lost++;
+                return;
+
+            } else if (
+                strategy === 'drop_old' &&
+                queue.length >= cap
+            ) {
+                queue.shift();
+                lost++;
+            }
+
+            queue.push(value);
+        },
+
+        clear(count = Infinity) {
+            let n = 0;
+
+            while (queue.length && n < count) {
+                send(queue.shift());
+                n++;
+            }
+
+            return n;
+        },
+
+        pending() {
+            return queue.length;
+        },
+
+        lost() {
+            return lost;
+        }
+    };
+}
+
+export function shouldClose(bufferedAmount) {
+    return bufferedAmount > 1024 * 1024;
+}
+
+export function createCache({
+    ttl = 300000,
+    cap = 100,
+    clock = Date.now
+} = {}) {
+    const map = new Map();
+
+    let hits = 0;
+    let misses = 0;
+
+    function purge() {
+        for (const [key, entry] of map) {
+            if (entry.expiresAt <= clock()) {
+                map.delete(key);
+            }
+        }
+    }
+
+    return {
+        read(key) {
+            purge();
+
+            const entry = map.get(key);
+
+            if (!entry) {
+                misses++;
+                return undefined;
+            }
+
+            hits++;
+
+            map.delete(key);
+            map.set(key, entry);
+
+            return entry.value;
+        },
+
+        write(key, value, tags = []) {
+            purge();
+
+            map.delete(key);
+
+            map.set(key, {
+                value,
+                tags: new Set(tags),
+                expiresAt: clock() + ttl
+            });
+
+            while (map.size > cap) {
+                map.delete(map.keys().next().value);
+            }
+        },
+
+        evictTag(tag) {
+            let n = 0;
+
+            for (const [key, entry] of map) {
+                if (entry.tags.has(tag)) {
+                    map.delete(key);
+                    n++;
+                }
+            }
+
+            return n;
+        },
+
+        size() {
+            purge();
+            return map.size;
+        },
+
+        stats() {
+            return { hits, misses };
+        }
+    };
+}
+
+export function mayCache({
+    secret = false,
+    perUser = false,
+    changesOften = false
+} = {}) {
+    if (secret) {
+        return {
+            allowed: false,
+            reason: 'salajased andmed',
+            ttl: 0
+        };
+    }
+
+    if (perUser) {
+        return {
+            allowed: false,
+            reason: 'Privaatsus: jagatud vahemälus võivad teise kasutaja isikuandmed lekkida; võõras kasutaja näeb privaatseid andmeid',
+            ttl: 0
+        };
+    }
+
+    return {
+        allowed: true,
+        ttl: changesOften ? 5000 : 300000
+    };
+}
