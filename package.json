@@ -10,6 +10,7 @@
     "start": "node --env-file=.env server.js",
     "dev": "node --watch --env-file=.env server.js",
     "test": "node materials/check-env.js && node materials/check-plain.js && node materials/check-app.js && node materials/check-streams.js",
+    "test:c07": "node materials/check-layers.js && node materials/check-rest.js && node materials/check-query.js && node materials/check-validate.js && node materials/check-contract.js && node materials/check-connection.js",
     "audit": "npm audit"
   },
   "repository": {

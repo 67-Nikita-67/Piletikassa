@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piletikassa – C07</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f3f5;
+            margin: 0;
+            color: #17212b;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        section {
+            background: white;
+            border: 1px solid #dfe3e8;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 4px;
+            background: #e6edf2;
+            border: 1px solid #bac8d1;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #cedde7;
+        }
+
+        pre {
+            background: #182327;
+            color: white;
+            padding: 20px;
+            border-radius: 6px;
+            overflow: auto;
+            max-height: 500px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>Piletikassa – C07</h1>
+
+        <section>
+            <h2>Sündmused</h2>
+
+            <button id="events">Kõik sündmused</button>
+            <button id="filter">Hind 15–30 €</button>
+            <button id="page">Lehekülg 1</button>
+            <button id="seatmap">Saaliplaan</button>
+        </section>
+
+        <section>
+            <h2>Piletite ostmine</h2>
+
+            <button id="buy">Loo ost</button>
+            <button id="invalid">Vigane sisend</button>
+            <button id="conflict">Välja müüdud sündmus</button>
+        </section>
+
+        <h2>Katse tulemus</h2>
+
+        <pre id="result">Vali katse.</pre>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+</body>
+</html>
