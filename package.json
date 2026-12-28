@@ -29,11 +29,13 @@
   },
   "homepage": "https://github.com/67-Nikita-67/Piletikassa#readme",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "bootstrap": "^5.3.3",
     "express": "^5.1.0",
     "firebase-admin": "^14.7.0",
     "mongodb": "^8.0.0",
     "mysql2": "^3.27.0",
+    "tldts": "^7.6.10",
     "ws": "^8.23.4",
     "zod": "^4.6.7"
   },
