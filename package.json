@@ -14,6 +14,7 @@
     "test:c08": "node materials/check-channels.js && node materials/check-files.js && node materials/check-background-jobs.js && node materials/check-cache.js && node materials/check-scaling.js",
     "test:c09": "node materials/check-migrations.js && node materials/check-conn.js && node materials/check-repo.js && node materials/check-relations.js && node materials/check-transaction.js && node materials/check-performance.js",
     "test:c10": "node materials/check-document.js && node materials/check-mongo.js && node materials/check-pipeline.js && node materials/check-firestore.js && node materials/check-transactions.js && node materials/check-choice.js",
+    "test:c11": "node materials/check-password.js && node materials/check-session.js && node materials/check-tokens.js && node materials/check-passwordless.js && node materials/check-permissions.js && node materials/check-lifecycle.js",
     "audit": "npm audit"
   },
   "repository": {
