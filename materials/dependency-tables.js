@@ -16,4 +16,4 @@ export const BUILT_IN = {
     'node --env-file': 'Keskkonnamuutujad',
     'node:crypto': 'Krüptograafilised funktsioonid',
     'fetch': 'HTTP päringud'
-};
+}

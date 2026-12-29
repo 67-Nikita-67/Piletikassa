@@ -30,8 +30,11 @@ export function makeSecretRing({
     now = Date.now
 } = {}) {
     let current = randomBytes(32);
-    let previous = null;
-    let changed = now();
+
+/** @type {typeof current | null} */
+let previous = null;
+
+let changed = now();
 
     function rotate() {
         const elapsed = Math.floor(
@@ -105,6 +108,18 @@ export const NORMALISATION = [
     'Tüübi teisendamine',
     'Piiride kontroll'
 ];
+
+/**
+ * @param {Record<string, any>} body
+ * @param {Record<string, {
+ *   type: string,
+ *   required?: boolean,
+ *   maxLength?: number,
+ *   min?: number,
+ *   max?: number,
+ *   allowed?: string[]
+ * }>} schema
+ */
 
 export function validate(body, schema) {
     const clean = {};
@@ -193,7 +208,7 @@ for (const [address, prefix] of [
     ['224.0.0.0', 4],
     ['240.0.0.0', 4]
 ]) {
-    blocked.addSubnet(address, prefix, 'ipv4');
+    blocked.addSubnet(String(address), Number(prefix), 'ipv4');
 }
 
 blocked.addSubnet('::', 128, 'ipv6');
