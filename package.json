@@ -16,7 +16,8 @@
     "test:c10": "node materials/check-document.js && node materials/check-mongo.js && node materials/check-pipeline.js && node materials/check-firestore.js && node materials/check-transactions.js && node materials/check-choice.js",
     "test:c11": "node materials/check-password.js && node materials/check-session.js && node materials/check-tokens.js && node materials/check-passwordless.js && node materials/check-permissions.js && node materials/check-lifecycle.js",
     "audit": "npm audit",
-    "test:c12": "node materials/check-injection.js && node materials/check-xss.js && node materials/check-csrf.js && node materials/check-headers.js && node materials/check-dependencies.js && node materials/check-quality.js"
+    "test:c12": "node materials/check-injection.js && node materials/check-xss.js && node materials/check-csrf.js && node materials/check-headers.js && node materials/check-dependencies.js && node materials/check-quality.js",
+    "test:c13": "node materials/check-db.js && node materials/check-auth.js && node materials/check-rules.js && node materials/check-storage.js && node materials/check-functions.js && node materials/check-cloud-choice.js"
   },
   "repository": {
     "type": "git",
