@@ -18,7 +18,8 @@
     "audit": "npm audit",
     "test:c12": "node materials/check-injection.js && node materials/check-xss.js && node materials/check-csrf.js && node materials/check-headers.js && node materials/check-dependencies.js && node materials/check-quality.js",
     "test:c13": "node materials/check-db.js && node materials/check-auth.js && node materials/check-rules.js && node materials/check-storage.js && node materials/check-functions.js && node materials/check-cloud-choice.js",
-    "test:c14": "node materials/check-models.js && node materials/check-resources.js && node materials/check-hosting.js piletikassa_c09 && node materials/check-blob.js && node materials/check-serverless.js && node materials/check-monitoring.js"
+    "test:c14": "node materials/check-models.js && node materials/check-resources.js && node materials/check-hosting.js piletikassa_c09 && node materials/check-blob.js && node materials/check-serverless.js && node materials/check-monitoring.js",
+    "test:c15": "node materials/check-environments.js && node materials/check-strategy.js && node materials/check-container.js && node materials/check-ci.js && node materials/check-migration.js && node materials/check-release.js"
   },
   "repository": {
     "type": "git",
